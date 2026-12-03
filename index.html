@@ -337,6 +337,125 @@ main{padding-bottom:22px}
 .tc-picker-trigger.tc-picker-maximum{opacity:1;cursor:default;border-color:#88704a;background:linear-gradient(120deg,#302819,#211d1a);color:#e9c987}
 .tc-picker-trigger.tc-picker-maximum .tc-picker-chevron{display:none}
 .tc-picker-trigger.tc-picker-maximum span:first-child{color:#e9c987}
+
+
+/* V12 : menu des améliorations à gauche sur PC, inspiré du jeu */
+.tc-workbench-shell{display:block;margin-top:10px}
+.tc-workbench-menu{display:none}
+.tc-workbench-menu-btn{width:100%;display:flex;align-items:center;gap:12px;padding:12px 13px;border:1px solid rgba(201,154,67,.28);border-radius:12px;background:linear-gradient(135deg,#161d26,#111720);color:#ead4a0;cursor:pointer;text-align:left;font:inherit;min-height:72px;transition:background .16s ease,border-color .16s ease,transform .16s ease,box-shadow .16s ease}
+.tc-workbench-menu-btn:hover{background:linear-gradient(135deg,#1a222d,#141c24);border-color:rgba(226,188,106,.55)}
+.tc-workbench-menu-btn.active{background:linear-gradient(125deg,rgba(201,154,67,.18),rgba(37,31,22,.96));border-color:#d8b569;box-shadow:0 0 0 1px rgba(216,181,105,.18)}
+.tc-workbench-menu-btn:focus-visible{outline:2px solid #e1bc72;outline-offset:2px}
+.tc-workbench-menu-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:10px;border:1px solid rgba(201,154,67,.3);background:#1a2029;color:#d8b569;flex-shrink:0;overflow:hidden}
+.tc-workbench-menu-icon img{width:100%;height:100%;object-fit:cover;border-radius:9px}
+.tc-workbench-menu-label{display:flex;flex-direction:column;gap:4px;min-width:0}
+.tc-workbench-menu-label strong{font-size:15px;color:#efd59b}
+.tc-workbench-menu-label span{font-size:12px;color:#b9c4d2;line-height:1.3}
+.tc-workbench-content{min-width:0}
+@media (min-width:1050px){
+  .tc-workbench-shell{display:grid;grid-template-columns:240px minmax(0,1fr);gap:14px;align-items:start}
+  .tc-workbench-menu{display:flex;flex-direction:column;gap:10px;position:sticky;top:12px}
+  #workbench[data-left-menu="1"] #editor{display:block;margin:0}
+  #workbench[data-left-menu="1"] .tc-config-disclosure{margin-top:0;border-radius:12px}
+  #workbench[data-left-menu="1"] .tc-config-disclosure>summary{display:none}
+  #workbench[data-left-menu="1"] .tc-config-disclosure:not([open]){display:none}
+  #workbench[data-left-menu="1"] .tc-config-body{padding-top:12px}
+  #workbench[data-left-menu="1"] #tcPartsDisclosure{margin-top:0}
+}
+
+/* V13 — vue PC inspirée de l'écran ÉQUIPEMENT du jeu : menu à gauche,
+   configuration au centre et emplacements du commandant à droite.
+   La disposition mobile reste celle de V11. */
+@media (min-width:1050px){
+  main{max-width:1550px;padding:24px 24px 70px}
+  .layout{max-width:1510px}
+  .plan-panel:has(.tc-workbench:not([hidden])){
+    display:grid;
+    grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);
+    grid-template-rows:auto auto minmax(390px,auto);
+    column-gap:22px;row-gap:7px;
+    padding:23px 24px 26px;
+    background:linear-gradient(130deg,#15191f,#0e1117 65%,#131519);
+  }
+  .plan-panel:has(.tc-workbench:not([hidden]))>.subheading{grid-column:1/-1;grid-row:1}
+  .plan-panel:has(.tc-workbench:not([hidden]))>p.small{grid-column:1/-1;grid-row:2;margin:0 0 7px}
+  .plan-panel:has(.tc-workbench:not([hidden]))>.tc-workbench{
+    grid-column:1;grid-row:3;min-width:0;
+    padding:13px 15px 19px;margin:0;
+    border:1px solid rgba(201,154,67,.3);
+    background:linear-gradient(140deg,rgba(25,28,34,.97),rgba(14,17,22,.95));
+    border-radius:11px;box-shadow:none;
+  }
+  .plan-panel:has(.tc-workbench:not([hidden]))>.items.game-layout{
+    grid-column:2;grid-row:3;
+    min-width:0;max-width:none;width:100%;margin:0;
+    padding:20px 17px 18px;
+    background:linear-gradient(145deg,rgba(28,30,35,.76),rgba(11,14,18,.74));
+    border:1px solid rgba(201,154,67,.24);border-radius:11px;
+    align-content:center;align-self:stretch;
+    gap:10px;
+  }
+  .plan-panel:has(.tc-workbench:not([hidden])) .items.game-layout .item{
+    min-width:0;min-height:132px;padding:12px 4px 10px;
+    border:1px solid rgba(173,146,101,.26);
+    background:radial-gradient(circle at center 34%,rgba(55,58,65,.2),transparent 70%),#101319;
+  }
+  .plan-panel:has(.tc-workbench:not([hidden])) .items.game-layout .item.active{
+    border:2px solid #d5ab61;background:rgba(193,140,62,.13);
+  }
+  .plan-panel:has(.tc-workbench:not([hidden])) .items.game-layout .item .tc-game-image{width:93px;height:93px}
+  .plan-panel:has(.tc-workbench:not([hidden])) .items.game-layout .item .glyph{height:94px;min-height:94px}
+  .plan-panel:has(.tc-workbench:not([hidden])) .items.game-layout .item .name{font-size:13px}
+  #workbench .tc-workbench-heading{
+    border-bottom:1px solid rgba(201,154,67,.22);padding:3px 4px 14px;margin-bottom:12px;
+  }
+  #workbench .tc-workbench-image{width:95px;height:95px;background:#12161c;border-color:#68543a}
+  #workbench .tc-workbench-image .tc-icon-wrap{width:88px;height:88px}
+  #workbench .tc-workbench-image .tc-game-image{width:88px;height:88px}
+  #workbench .tc-workbench-heading h2{font-size:24px}
+  #workbench .tc-workbench-shell{
+    display:grid;grid-template-columns:125px minmax(0,1fr);gap:13px;align-items:start;margin:0 0 7px;
+  }
+  #workbench .tc-workbench-menu{display:flex;flex-direction:column;gap:8px;position:static}
+  #workbench .tc-workbench-menu-btn{
+    flex-direction:column;justify-content:center;text-align:center;
+    gap:6px;min-height:105px;padding:10px 5px;
+    border-radius:9px;border-color:#554933;
+  }
+  #workbench .tc-workbench-menu-icon{
+    width:48px;height:48px;border:0;background:transparent;
+  }
+  #workbench .tc-workbench-menu-icon img{width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 1px 3px #000b)}
+  #workbench .tc-workbench-menu-label{align-items:center;gap:2px;max-width:100%}
+  #workbench .tc-workbench-menu-label strong{font-size:14px}
+  #workbench .tc-workbench-menu-label span{font-size:10px;overflow-wrap:anywhere;line-height:1.15}
+  #workbench .tc-workbench-content{min-width:0;display:block}
+  #workbench[data-left-menu="1"] .tc-config-disclosure{
+    border:1px solid rgba(194,157,94,.22);border-radius:10px;
+    background:rgba(15,18,24,.75);margin-top:0;
+  }
+  #workbench[data-left-menu="1"] .tc-config-disclosure>summary{display:none}
+  #workbench[data-left-menu="1"] .tc-config-body{padding:10px 12px 15px}
+  #workbench[data-left-menu="1"] .tc-config-body .fields{
+    grid-template-columns:1fr;gap:8px;
+  }
+  #workbench[data-left-menu="1"] .tc-config-body .fields>div{padding:9px}
+  #workbench[data-left-menu="1"] .tc-config-body .fields>div::before{font-size:10px;margin-bottom:5px}
+  #workbench .tc-part-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  #workbench .tc-part-card{min-height:102px;padding:7px 3px}
+  #workbench .tc-workbench-actions{margin-top:12px}
+  #workbench .tc-workbench-actions button{min-width:0}
+}
+@media (min-width:1050px) and (max-width:1230px){
+  #workbench .tc-workbench-shell{grid-template-columns:102px minmax(0,1fr);gap:10px}
+  #workbench .tc-workbench-menu-btn{min-height:91px}
+  #workbench .tc-workbench-menu-icon{width:38px;height:38px}
+  #workbench .tc-workbench-menu-icon img{width:38px;height:38px}
+  .plan-panel:has(.tc-workbench:not([hidden]))>.items.game-layout{padding:12px 9px;gap:6px}
+  .plan-panel:has(.tc-workbench:not([hidden])) .items.game-layout .item{min-height:116px;padding:8px 3px}
+  .plan-panel:has(.tc-workbench:not([hidden])) .items.game-layout .item .tc-game-image{width:73px;height:73px}
+  .plan-panel:has(.tc-workbench:not([hidden])) .items.game-layout .item .glyph{height:77px;min-height:77px}
+}
 </style></head><body><main><div class="header"><div><h1>Équipement commandant</h1><p>Choisissez un équipement, ouvrez uniquement les réglages à modifier, puis ajoutez-le à votre préparation.</p></div><div class="actions"><button class="btn" id="save">Sauvegarder</button><button class="btn" id="load">Charger</button><button class="btn" id="reset">Réinitialiser</button></div></div>
 <div class="layout"><section class="panel plan-panel"><div class="subheading"><h2>1. Choisir un équipement</h2></div><p class="small">Touchez un équipement puis dépliez Équipement, Affiner ou Pièces. Une coche verte signale ceux déjà ajoutés.</p><div id="items" class="items"></div><div id="workbench" class="tc-workbench"><div class="tc-workbench-heading"><span class="tc-workbench-image" id="workbenchImage"></span><div><h2 id="chosen">Équipement</h2><span id="workbenchStage" class="small">Préparation en cours</span></div></div><div id="editor" class="progress-editor tc-unified-editor"></div><details id="tcPartsDisclosure" class="tc-config-disclosure"><summary><span class="tc-disclosure-icon"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAhfklEQVR42u19aZBc13Xe9537unv2ATDYCYKruIE7AZKiKEvUYi2WoigyaCWpxHHKLjmxZS20LEoy05hwURxXoriURYkrtstWKhahiq0tEm1RpExKJilwkUiCK7iJ2LfZZ7r73fPlx3uNfZme6QEB5H1VYGGIntf33Xvud5Z7zrlAgQIFChQoUKBAgQIFChQoUKBAgQIFChQoUKBAgQIFChQoUKBAgQIFChQoUKBAgQIFChQoUKBAgQIFChQoUKBAgQIFChQocHKDp9sLSVUjBx0AdM8fdo/2j50li1ebsARm9RA4HFPVIA9IYELogXwegSl3jQgaDyVshyd7ACCNMSRCXSFGACgzsGEwObzMcqpyVNqIFTCylJS9MVE3Wrkc4SVPfcf86+98WQJJqBCgk154soW67763JWu63vreGHQjHBeRdgmgfgAgMUZhzEkRqADoF9TN7PcnQO6CtJ3GUZdIkAZNOlgnBIGBUMnFSGiSYENEDwAH3ATrClS/IroE7KLpP/auvvMHp6sQnV4CVIWN/oMv3EjYr0G4QdDKQHaYGQDABQCCZ39BuRwAYd/PJFFPY43ShAxTEChQhECgBrEBwgSUKUURdYKSK6GhBGABwJ5gBEkkiWFqqrGR7v+057q7ntDdawNvXh8LATrpmEcEgImfrbsuNuIfdVZK1zZSBwGk0SHJSUYANUk1khMCSKBCSC46yRIgAGoIJCBl06MUZICQEqhDqAmqE4yiIkmH5JIqgC0DtYhgSUCaDQ4hBN3ZNRwG8fbBCALE6cNEyemzDwRv+PUEzp2qRQA+AnBUwm4SoxJqAOog+gUZAXcwEpiE0BCVAChD6iWwEGAXKAIMco+AuSiQnKBzh6iNdN+sUJoyqmZEOZXOMeECEL8QjAPu7hYMMfp7x3vxVz3EYxJ4OvF+cuqzT2ZbaPu6HrgGYBiBNCrgfoivIigiWsUCelxaQKJHUp9AGTQO2KgzThkskeCC9QOqkOjICdoJE6hEQCpxykzDkF4D+AwjtkHc5RU46j4fSTgTUU9G9/cQvNRdnUkI10TXb+m1//Db5C2Tp5M9dEoLkKowANp+X7Vn/OfxoxZ4pUtDMG2VsFlULQGugulquRaA6JCjI9NQpCDQlJrMJREEISRmdrCWIQAYCMClJS6cC9g7Qewl4gjIUaVIzTgRPQ4buYvg90W8Ssca0M4i4uqRrSNnAng+ezYLBjoJmMfve3s1Wd2d/mqU/RalJSBehGsnyCQAayS9v1xKOjJbCFBTMJj/RyhldokBaFo/RyKHpqENkuwk0RnMFodAGAmQkITJWt3d9Syo70L2Q1GTMU0/LLLbmK7MBOhmA3BaGNN2ylo9hFSt2jXdjQ+BdkulbBcDSghsBzgkcQWIN5PWUWvEGKPkrqOpDbVi17pLMbrqjdQnpxo+MdWI45P1ODHZiBJZSsIlBN8sqSJnauSEARFm79LGzy8j10epaqeDAPHUZB8RP/90x8iOno8RuiXQVrg8BbkB0k/hFkRdRehSkBUJ4gkyXZVZ6BSUOvgihTEC8wCVBLwI4i/rwb+78Kq7NhcM9Abg7rvXBoCY2N15mUEfLyfJCkkQuBWOJyGMwrAEwIUhWEU4ccLTVHG5skvKiV0E4goSvSITGC8B+ZsVD7+ix6vzmqq4EKATiLVrLyEJeWSPgK7o7pKmAD3PwJ+T3Cv5MjP2pFHiEVhWQiZzc4xGI3rI4kvdhCpwLKVwjeQfmFK6OvtUtRCgE2k4A+ving2f7Yf4NojzSRrASQOH5d4l6WoAl+UGMQ9mB8KMCIE0m3tHmqR5FhsoA+jc/yK8OPXw7pHHPreIHPRT2R6yU0t4gF0/+r2eBKXfAfHrZqyk7g1BL0oAaJcJeHsIVnE/XDwkjUbXNnffJWkCRB5EmltRIlmW0LVPoMkBuV9rjeTq7BODKgRozlElCZXK5fdD/FQIYXkwgtImSS8DJKVzgtlAdPmR7R45gb2CPSnoYUEvuXvdjHOuRsj93xHIEoiVHnDd9od/d2keAWAhQHMa8xn08UduW2PGTyeJzW80XI00biHwU4I7SO8R8KY8RGdHXkTrB3AR5FdQXEBgN4kX5RrjHMtQfroWAU24JJBnSnpXhR1vz1SYoFPQK7ZTQ3igoQe/cJ5Tt0Nc7e4yapjkIwKGSFYEnh/MSseI9ewLEIYQFoC6BMQAgL0kHpP89TkVoiwTgACl7PS3ZOR1Rn546tH0HJKCVDDQXOCpp6pllu2DIN4Sgpk7JhzY4tKAgDUyfMDIc6I7puGy091BsiTxLIgXuDBP0m5Iu4AsFWMu5IekQegGSAkys7Lo72iIH917X3UewVPOrbeTm32qRkIra/E8ku8A0OXyaMBrBgwZcY6RVwfaMm9x9+bJGiEktgjQZaSdKWhM8i2Sxs3maB2zU48UUC3G6IQNgPxo0ht/EafgAeupYQNFPx+IKyRSjl0ONUT2ClwIEDH6jCc+TV1GkuQCiWeS6IDwmkffG0i0m4xIQFAkMUainv+vSyV8cvThz73zVDOo7eRln8xw1jOf6bWQnA2SFCbzZVgC4CwKlcwenfmENyPHkmBEMLMFoM4EOJK69maGb1vfCwBLEjokGARJ8o5K6c0K4QtjD1dzr+zUiA2dtINshvnGxsrXyHUeYeMyjBAoEZhnRF+7U7OELL3VzHpAnUkiATAhKLbzi4wIICskI7MkEqQxisLlgq8qVFibgoabN1QXkuHNBiwDNUxgGynQUJlLhyW6RNJI9gqqAHSXvJ2GELN0jrpLDpExAiJ7UMK7taHaRQ76qeDWn6QMlEnHfPmF7roI1IBH9Uugg915CvTcsR9AqanWWIaQtH0pBQNgJPPDXolAGRFLXglD5QOm4aTGSZ1QRkMH3XscnG/GTkHzCVZO5Mwqy77PfKe2PVMAURaQELAsBYTm8LpBm86+ct5YU5ILAZopBwBIU0ABHRAGlNV19dJ4lIzBUw/7IuaUzIwescuNG8nBNCM/+Mn+Die1pc9KaQ/FGogFSbB5JMPpIjwHKGtBZHR3Cj8KCA8d6K8VAjSbya3V6yA6E7Pe1N1xOkJAMFLSizT8zXc2rdq+L2BUCNDMsG5dlmTlIe0RsDgEw+kKEkxjdAO2K8aXb7755iiJp0rx4UlnA2WFd4Na9/zHKyPDpbeQOjtN/QQnpp7gXWwWJQghyVl2HXGKCJCdXMIjAlUS0NhI/0cIfczMFsS8y8FpSkICNAoAIhZkrJRlKapatWq1aifz0Qbf4JljZiuuy8cxKBIaf/Tzq1O3Py0n4dJ6I+pEJHwp961PcAI+XGgQ2C5hAsDfBsavdu1Y8jjf/4naweOrGjiok0218cQzzDpi/cbse9deomYvHwDQhmrXGPw6SZ8pJeF9aRo9z63g3I0JMANCyCpPo+/v3nH4gmdZYWqvAE0SGBfURXAS0l4Cj4LckEY8mZRK2yYnRl9adOMfjmbnYxu5fj2wdu3dTlKnrQBl7AJgXZVYl9HykT63Z8Nn+ysoXxTFSwF/G2G/QMNZfrja2i0gAlpI0NokPAqBjO4pgF0ExlzoIbCIZDhE+FOADRBlAqFd3w9iBELFmJVcByPMDGmMcNduAHsBPAHiK73X3H7vYfbiuiqxLmPuU1KAdFDlTOY9rVs3iMHBg4NgqlZt/IOlJanXVoB+vpHnE1wm6QIjzpOwvFIplWMUGjEeVo4jYDLPdOhkmwTfjJBr3KGnCO6FsAzQmSLmHSqkAiKENK+BTmY7BiMR5VMSR0nNNzBxQWBOcflhXBIMJFCrp9tBfI2yh+TcPBUaLyxefdfWA1Xc+vUbuXbtJfsFqcn0ALAWwPqM9fePYvaCxzb8brNTgA7dHU+vr5bOPTtdUkOyJtA/COIqA5YKWpQkwYLtVxuNNAJAlLL0nCMtNoCjqpfW1Qch9zEAj0oYg+GKUggrJCAeIeRE7n9ll09A3E1gMY2VGQY3BeBlQCnJC470CB0gUKVSMCNRq0eRmCLwguj3QPbdHmx/kKv/R2OmBDAbVcgZ0C6xDsQ6iIQmn7j9nHps3Ej35SArgKcB1uFZj52FkM4BcHG5nHS7HHLA5XCXA8z9CxEip2vASnIQHmiJz2DxslJnUtATkH5O4LKQhLPTNJPOY43DSLh8DI6NIs4LwQZaEWplgUO4NO7Cs0YsMuPK4z1DkEMUiUASpcTgEhpp3Crndyzw+2n05zvKGqrVE3YqdsZKmN+o+3wL7AIAeTolDzuY2t5Rn5pY3tmxi6sHJ5qqkIODPqcCdGBfG6lqex+Ol5US/CbAD0lYmoSsLYqZwSzrWtFkF1ezUis/mpwd+7mI7ZRKpC3UjIRIovGJPKHrSprZdE4PCMAhJ7jVpd5g1tfi98uMjFHjgHaAXGFEqZVH7GcmIkmy/n0xxjGAOwUOZeNUF6ABCZ0ASvmpfyrHFoDPitoFahNj/EbvtV98aqZsxFaFZ/KR6rkefJVL5wJ4DxxvC6XQle3e5jTkzKKDNm5b7BYJShIybfhrMDwH8bJgXNp6TrQc5DOE+kMIK9LUW441zaZpg6SYxRDJ2Z16yTNWM7PAg3LspMyj9KyvDWiZkR5dcKhhwohLj1D4856u8G1eOjjWavOrll5+9NHq5VK8I9Cud6k7GLuiq0mv3Od7KSOYuYmpCEZDdI2SeEDQ8mB2Zau2kbtkxk2S+kKwxXk50Inp4EGlyFI4Su06Ms3iWIcsPA+bumxbZ0bmflNTGhLwzQj/t/NW37mpFSGatjv8/P/9eEUx/kY5ST4IYBGArjRKGZHSzMBgxsSCBTOS+/yJtjuOLiEJ1gvoQpKdM1kEGiSplB07zcwenEl4Mzvkg6vNR8NZXQDtwD8QSdEImtEsL1kyAhQgd8ldDnIeyX8eYLfteqja1woDTVuAlq3omQdojRkV3dMmfTdZxoXo8rEY45DLxwR5EuYughzdAfE8CSvdfQY5iiSJcTNsjtHTVkcqSe6oqcVOYxnN0WlzF7fJnQQkgRTREDTl0mQ4wL/N2wKQhLkUs8Zs/pGOEm5o5bumfZiqRlhAQ3+ep7vPppGgYKTL9zrwDQu2la7OCC2OrlWSLjVa2eGekyfbSEYwsNMheV722YoEgJySaxeNe0kucum4z8iCj0aPPiTgVUCrSDtunpKQz1PUKLKusUs1J8IjD2bmUhqFh0g8IGEUojn8vSBvQJ4F2VxDAiFKsVIu9dQajXcB+F7bGYhCgqwM5VAap2dKcx6E93nURxx4F4Wz80jrpBEohUy1qc0ZYXnUzdGqusysgR4S8wWFvNBwmmEEB4gXSGyBEKZzPJX1gVCDxGvKVLC1m3UAqJQEc2lCwM8APSjHawZsBbFHwGPu2B2y4CQPmQ4lwQBxlTZUu9rOQIwhyGKaW19qOlnkvhTTpJyE5SSXN3+nkcYocSqVv0LnBIiV5VLoaaSONreds9bJiybqXGZ2QXIsuW6Odd/RR/Qxgq/Lsoj1dLYEQUT5NgBbCC6D0LY52D8uKY3xWYA/JiEXLyL0NhfLgHsuJ1vTGKcA9hHoP4C5LI0OgOcNO5YCeKm9Kgyxof05unRoksBWdy0gOU8CGunBrhCJYMZudzwj6EGBPfXU1xh5haS2TeBMn2FgomZ07xiGsrEZuyLTGFOSL0g+gcgzaAbX8dNNYiahrxvMHOoW1B4vNRceSCNG/A2Ae0T0yXU1gWuTJCxvEm4aHRBeBvH3dA0LvMGMq9yzhJE0OkD0leQDbRegkGgsItRy89Pg2EziCQHnuHSVkYfFepo7Q64BEHUILxDa4gLMeAXZvqOJmZ4lHD9iqRTAdrh2EjYJcVTADhprEnt4nIa9WRMFEvKaXHvdfIC0cjs0uQTRyOh6GcLXRfwwgPCoN5G8MQlcnsboufvuSRJCmsZuCNtAbqLDJa00Y69LilEiMZDCLwLwk/YykClVjCkR4O4iucflU4Dlh5JHcGu5jzj76OhyaBdpu2j6a7kmBVwKoudEdlFt0U+DXDUCr4p8BfIhkh0CyhCuMPKiPGvguO6+xAkYuwCdFYxM4+yT5EIwxhhfJ/E1F39sVL+D76Hx3cG4LPsOWlZ1JnMXSHZI6MnskDhCWJ0HB30TEu23gTAJoMR9XboFlEAOQHqT0cx5eCAuK9BzAByQ4d0kvhkdj1vEFhr3Cv5LRnv3HFVazDowmDlq7BJ0JcBlIoctS+WYB3BFHk85tpo00F1RwLgJK0AunGYbmmkYzSKJCcL2wHShhF8JgVcbaWk8OLJOku5SCNYX3dcA2gmgjFlmpc4sJzob1lICAwzWl6shHnMtiQshvN/kwU0P0flySOwBj/GKcpIsrs/gKOHYC0fmdtasiSiYdQE4Jy8yzPSBC/E4uaYCZCTdfZxkw4EzjUzaWbEjsEvQRZSuLpeSK+uNqAjXkcIlZNYbycjLIOwBw6tCDEDYf/JEAG6h/QJkJYLR8ld3SItBuqZpw8ihELjKXYspTgXiR2r4c5bw3jT6+0D1t+skQYI8+nB2vQBLs2U4dx3oie37+/FGayBj9AjiNQCdwVhpV363AMgFAr2C3iVgRSON2hciPc7+d+hqF7pJJtmcZb8jlxBs2sHR6ceBLKE1Q9wC8oy9UiuekrvcEltE4gZZ6IvgsIsPptIDBIbb1TGVBB2oQUjbFbY8WB1MSwCUpaRxCuA2Ad3tjKEmtu/YvN/IlUZabrYd90s8a5TdDaqHYDyUuRlj0nYGYifKqrMEzNyyyDonGSBeLPjZwZxwlc1Cp6TOduaLG7gEFN7AcsQsmZtwEOdIWJQZse1x3SO0UVCgeOEMV4SWBWD3SOjNdJgULDB1VNrOQPVafaGkfmUczpnNKC1GVzAuNPFaBFsk2hkkVpWSUJHaWL7DWUh6m5B6dnwD17lGhtmSa95XEYJeAXQvyZ+RSGfCbJYxWL8Az88SSVJmBIly2xnIhD4B5dkmPShLOAsNj2+h23YSJUidOC1BCeoiM4O+HZvCSIjYJNkQoNUkE5+BXSUBlLoFdDbNuebVoWghQ6kFG8gDQJvtRJBkGh0WbDGkmyQtFlhzzA1jnKh7MY6y3iG7iqFtz0PqMWZnXboAxBrM4gpWkX0g5x9g3SGmDoHjbRcgKPG2rq8Los6ncTmBMbUhNnI04/d0qGptRrRd2pv7WVeUk1DKg7qcMaHluza/MI1Rgtwbc8FAnZBK7Urbc0FGC5DOEDDqrjpP1+LlNm0ECTBwFGSvhAWZ1942k5EgMhsoWPuNaG+wh0SSB+facQCayb1zgFlEtH76lr+3x55ydwexh0A/iAXebtbOu1ohtmAbT/eDkTFFlr7aTgsTlrAkaSGJugopOSYDmXGPHImk840stfP5edo9sxz3ObGBMAxjnba/Be8hxvGMY0PZbsKUyxuFGjvKPDWj4cBZZuxt+/lhlteC6B5p3n4BCkxel2MLmw01DvAMBLmkSQHeem4xADEY2SA4npcDFGR0BCNF0nwB/XN19pznG09A2tJ+Bor1nYRe0xEEl8AIiC15gll9JkEtAHUBEzxlenOdeJhZMocepUpJEMkdgR2b2i5APdd/cYe7f7ORxmEzs/2xFaUAd0DaLuhZkK+26p7mUfQKgeEY/XRuJjU7E1eezh07U+VSIIAHO0du3Nx2ASKhmPA+Qg9m+eCSGSFhQsLreUltBDg1o8CdoQxpCMTIibiG8hQzoLPjL3CccxBtzStrwthEfTOIv+BNN6XtV2EA5leSrVG6J41xd85CEDkOIgWQwLEQ0OJWvYs8CNFNs1SunadbK992GEACdkmqtfsusyxnCXR5Dab1ExV7uLV9P30pJS8drMMqP5b8+WCUZzfcAK5+AMtkWAlooFUVlJ2Ys0tSL8ktcDXyzi+F6BBwecOEPQBqc8E/IRgEPCGG9Uvy+vg5YSAAmNzV+SyJZ/ICwwihTjJQWBHMFhJMWn8FKQQGCcshEeRY7u39f01FeWwGAKLIOslGO2ckm1+yEWMK4luPDeORVpsrtGQDSeCy93xmnOADMY1DeVqHC1oJYr5mUWHhLoDqAc1ENQr+2X/pS9YkUjWXptzbp99JKa9v3JM477/ppsG02WVujhgoe/gE/B6QXwewDdCAmS2e7V5jlqE+JfhLBF4oxGcfM4PgMMTNBIbaeX+GO2iZBfq98drUzwAA6wYxZwKU9S8WF6++a2s5lP4TyR8L6PS8ROBgrwENCTVOb6tlZbXgCIBnQP1ddJ/Ie+doxlJ5erAQBKSCJkFOQIq5UT27rkKCkhDYSOMrNHy12QWWg60JaOslwaRUrVrlqn/ztMO/DWEsb0x24OAAKADZ6f30V1wAOOxROwhMGltr2N7M/cn/5OGlN0aQ8sJbl+SHjEutiI9nfbv6SbwZwCqBgdS06viFIzeRUd73P7pPwvg/906NPZglkw22PFezSXZio8FHCD4XjDi0PpjIe9RMa7bJGAWSvSTOFkIfmu2QWhAcMzJJskJkGiJJhnDiT9ey3W0sJ4mVkmBJIM2ysSRh+s3a9jWuMOspJeHcxGwZiTAdKyj7SJbecwRW80o5AajnalHrV97wpUmsI2fSsXVmdWHrBoVBaGBg0UvjQzs3xKjrZ3O9TL4bIGgexQvN8CrEMJ3XkeRmWUerGOOYwKdg+KFcwwQujdJbCZ6JE3T7BPNStNT9SUS9AnAZoYtBJi7spuIwYAtFzScYMB0mkVBveEud9Js58kdbFnchGL69aPUdz+We14xsq2SGC67sTvdP1MYev+17MdWHQ8IzYnSfVRNwwbL6MC2CsZIVLPIYLihQLgWrp16j/CFRD1ka7h+f2Pngkpv+65gevmtgPIx/QOCtBC9yze2dG81adUR/jKZ/7zF+v5R090TVz6WhA44pyZxB74DjX4bAFY1Umk7Mq9Wsw7xrSp1ZbWO5yVqCYiVJrNaIz4Wk4yv7naNBnTABypB9Yax3PsQw8X05fxWa/T3KBM4QbIFcHeCRy2CaTRtIIo3+LKSvupV+UIr11ztf3bil5+b1MRPwz+/Wg3/wf8Yro1e6dHZeFz6nQuTuouEnPZXkb3nNnXsA7AZw0PngyGOf2+hMYhr9YyHYcndFcH966VFjQoKT0+uSn1XPIIjYp5iaLcwtKyL7k+6rfn+ztDaQgzO+2jyZhdpRc5GGNnz+f8PxniSEpY3oshkuUN5j9sy8JawdbSKTxBhT30jqL+C6p9d2PMVrskbbyhrgsnnjDfnZ0eENt33f4L9kZm+KUUcxNslZnjPl3esQAQ5h46oxScT6m/P3yFrFrwfQd/UXdw49cOuX0VlKIb+lo1JaMFVruI6poiQImwUsMbPpNTc/4K7XzEZELCWlZKqR/lkPu/973pBtVmGBWd0Xli0S+MJ3R+9funTeegG/nVevsgVB3Pfx3HWqZPeiHlllMetj85hc1f7r7vj2Af/OpmAf7inoNQd3BPJNPEITCAg7IbmIpdNRFc2bfYwHNVfIU6NgABxAZPZlnvmo6/f/fhXGt/67vXq++p/HR+O2qVr6r8y4Ove6DmNIMisNh7EByfNLWo7f0i8zhKis7bI6K6VkfLL+rZiMfopX3T4sfZazveqgDSUnVV7w/i/XytCXY4wPh2AmTa/xZNaoUu5Z085xEVE4ar+nvB5dP6b8lv7r7vi2VLXsBptMcA6fjHXZz424I9B2sOmw5S42CJdrCuCTDPYYieE8w0DHsLsEYILESw5Ngge7ymYGGTufxvpwtGgUB5F1BbxgcKTnmjv+hJX0Ax71ecmPmImg/aXkKwl2uE/Pjc+OlTIPUALHJuv3lqhPzb/qj4Z099rQjtt+Zi1A5KCrCuu4+o4XCH2ukabPdJSTICkeK+ahbMdvBvAIgB8C+imkySNPoLxcCiZoBwx39a658/5MPQ360W4B2r8FgZ6BsSHAX02CMQkhZIUHZuUkGIzPOP1euD8KcVeeqnJ4bAlykiiVAkE+E+XfAvB4OSmZMjgplZNAyjtWXXLJNEwAUIL1Xv7F7X3X3vFFj7yNEM3oR5o7I0qtWJnNcIK7bwPxe4Ed/6xz9Z2bpKrx5vURbUA770InSY08fNuHGfCljkrprHojRZYgxiMawqBGIewlEEV0Q1h0qO2TG70KgY20Ee/qfeX5O7MbZ9ZpOjuoeTi4Z8PvX1YCbge4GlIfiBqI5yj+NRLdixRnOPBJgjeh2eJaopkZQYRApGmsC/iBFL8yldrG7jIvd8edZrwwBEN0IUZ/nIl9uveqwfunezAp3R2Ap4WnkYxOxD/r6iz944mpNIIInPF6ZM2DAN8b5dX+1Vf+NzK/j7WN94y11RtpTtjY49Ur3eOvI/IfJSVbFl1RLjtct3Ofjm/e2nOoijOaLNDSNP6X3rHzfpc3/dpUqyfGzc8PP3zrQGKlGyO5WK5tdNsUK9gybwhjOxahozKZfjDAbuvsLF0cU88uM4k+SmgnYVshfItl/q/uKwZfbz57dEP1HYD/E1IXROFpk76WMWSrY8wWdusTtyzuanR+paOcfLiexlSStRoaaW46M5q77uzpW3g7L/hEbS7uop+L7LZm41aOPnrbPyR0a0e5dO1ULUWuBg67gfAAA3l/lWR275OFxJDW4zcshH/dfc3glqbqanlcVRz3nCcbc/VDhN8i+RLAHib9m4rYLiTb+l7duIk3r8/7SlXZHIcer84bbtQWpF7ZtfD6wZGZz132buMPVVeopD+vlMNNjdSRRndO09wQ5Eaqo1wKk7XGN1Gz3+h9y+COarVqgzO4jeeEC1BzIpoqZujRW69hTG4zwy8mSehsNKJIug7s8HFIlJg0KyeGRoxTMeqP+zo67+TlX9g+2x10cKLUfmesKfBNxhjZUF3odcyr1bBtyU2DYwf8CnWIp3co07TKPEcYo5HwiUe/cFYa+TsgP0LgLEGiMRPeo3ZHoYOyckisnsa7g9mnuq8Z3DKdzXNSCdABi0USPvr3n1uCUvgkiH9B2NIsRSH/x6xnTrMsKXeafBLQ/VL4y74lfeu58pbJmTLPTBl03893rw1Ye4mwDjjafVrtvnpS1apxcNCltWHsJxf/Mky3BuOVIQSEsK8v9z4PrSn9NCKmUY2G/3FPYp/lVYNDcyk8cypAh9Ly1ntu6e4aqFzm4GVBtgTUYggXgzqXsiByD+UjOSN8xxH+tG/14K4Dn4ETBFWrtn7VRr6RF9vefffacPPN6+N991WTNb3+TgG/DPmFgHWKqCiLN8GgEshAaBK0FxDxV3vS0a+vvOFLJ2TTnZjrjY5A69LdYc/fPbS80t19eXQYy7a3gjiOemyUu8rP89LBeqYK37gLZd9oHDhvO5/5g17Wd/eHic7EOlHmFBKgjtBV7kpTlCtp2F1ZFF/lOYNT7VClBQoUKFCgQIECBQoUKFCgQIECBQoUKFCgQIECBQoUKFCgQIECBQoUKFCgQIECBQoUKFCgQIECBQoUKFCgQIECBQoUKFCgQIECBQD8P/2gna8qut25AAAAAElFTkSuQmCC" alt="" aria-hidden="true"></span><span class="tc-disclosure-label">Pièces</span><span class="tc-disclosure-hint" id="tcPartsHint">3 pièces</span><span class="tc-disclosure-arrow">⌄</span></summary><div class="tc-config-body"><p class="small">Touchez une pièce pour régler son niveau actuel et souhaité.</p><div id="partCards" class="tc-part-cards"></div><div id="partEditor"></div></div></details><div id="draftOverview" class="tc-draft-overview"></div><div class="tc-workbench-actions"><button class="btn primary" id="addToPlan" type="button">＋ Ajouter à ma préparation</button><button class="btn" id="clearone" type="button">Effacer cet équipement</button></div></div></section>
 <section class="panel stock-panel"><h2>2. Mes stocks <span class="optional-label">(facultatif)</span></h2><p class="small">Renseignez les matériaux dont vous disposez pour vérifier si les améliorations prévues sont réalisables. Vous pouvez aussi préparer votre plan sans saisir de stock.</p><details id="stockDisclosure"><summary>Renseigner mes matériaux disponibles</summary><div class="stock-body"><label class="compare-toggle"><input type="checkbox" id="stockCompare"> Comparer mon stock aux besoins du plan</label><div class="stockgrid"><div class="stockcard"><label>Tissu défensif</label><input type="number" min="0" step="1" data-stock="fabric" value="0"></div><div class="stockcard"><label>Acier au carbone</label><input type="number" min="0" step="1" data-stock="steel" value="0"></div></div><h3 style="margin-top:20px">Matériaux des pièces</h3><div class="stockcard" style="margin-top:12px"><label>Revêtements nano dorés</label><input type="number" min="0" step="1" data-stock="nano" value="0"></div><div id="pieceStocks"></div><div class="notice"><strong>Conversion des matériaux :</strong> Les matériaux peuvent être convertis gratuitement : 3 matériaux d’une qualité permettent d’obtenir 1 matériau de qualité supérieure, et inversement. <strong>Lors de la forge, le jeu propose automatiquement les conversions nécessaires</strong> si vous disposez de suffisamment de matériaux d’autres qualités.</div></div></details></section>
@@ -628,8 +747,82 @@ function renderEditor(resetDisclosures=false){
   if(o.from<0)o.to=-1;else if(o.to<=o.from)o.to=-1;
   renderEditor();
  }});
- renderPartCards();renderPartEditor();renderDraftInfo();tcWireDisclosures();tcEnhancePickers();
+ renderPartCards();renderPartEditor();renderDraftInfo();tcWireDisclosures();tcEnhancePickers();tcSetupSideMenu();
 }
+
+let tcActiveWorkbenchPanel='gear';
+function tcMenuLabel(kind,index){
+  if(kind==='gear'){
+    const g=state.gear[index];
+    if(g.from===-2)return 'À renseigner';
+    if(g.to>g.from&&g.from>=-1)return `${g.from===-1?'Non forgé':DATA.gear[g.from].label} → ${DATA.gear[g.to].label}`;
+    return g.from>=-1?(g.from===-1?'Non forgé':DATA.gear[g.from].label):'À renseigner';
+  }
+  if(kind==='refine'){
+    const r=state.refine[index];
+    if(r.from<0)return 'À renseigner';
+    if(r.to>r.from)return `Niveau ${r.from} → ${r.to}`;
+    return `Niveau ${r.from}`;
+  }
+  const row=state.parts[index]||[];
+  const configured=row.filter(p=>p.from>=0).length;
+  const prepared=row.filter(p=>p.from>=0&&p.to>p.from).length;
+  if(prepared)return `${prepared} pièce${prepared>1?'s':''} préparée${prepared>1?'s':''}`;
+  if(configured)return `${configured} pièce${configured>1?'s':''}`;
+  return 'À renseigner';
+}
+function tcMenuIcon(kind,index){
+  const selector=kind==='gear'?'#tcGearDisclosure':kind==='refine'?'#tcRefineDisclosure':'#tcPartsDisclosure';
+  const src=document.querySelector(selector+' .tc-disclosure-icon img')?.src;
+  if(src)return `<img src="${src}" alt="" aria-hidden="true">`;
+  return tcImage(index,Math.max(0,state.gear[index].from),'',equipments[index][0]);
+}
+function tcApplyWorkbenchPanel(kind){
+  tcActiveWorkbenchPanel=kind;
+  const map={gear:$('tcGearDisclosure'),refine:$('tcRefineDisclosure'),parts:$('tcPartsDisclosure')};
+  Object.entries(map).forEach(([name,el])=>{
+    if(!el)return;
+    const open=name===kind;
+    el.open=open;
+    tcDisclosureOpen[name]=open;
+  });
+  document.querySelectorAll('[data-workbench-kind]').forEach(btn=>btn.classList.toggle('active',btn.dataset.workbenchKind===kind));
+  $('workbench')?.setAttribute('data-left-menu','1');
+}
+function tcSetupSideMenu(){
+  const workbench=$('workbench'), editor=$('editor'), parts=$('tcPartsDisclosure');
+  if(!workbench||!editor||!parts)return;
+  let shell=$('tcWorkbenchShell');
+  if(!shell){
+    shell=document.createElement('div');
+    shell.id='tcWorkbenchShell';
+    shell.className='tc-workbench-shell';
+    shell.innerHTML='<div id="tcWorkbenchMenu" class="tc-workbench-menu" aria-label="Menu des améliorations"></div><div id="tcWorkbenchContent" class="tc-workbench-content"></div>';
+    workbench.insertBefore(shell, editor);
+  }
+  const content=$('tcWorkbenchContent');
+  if(content){
+    content.appendChild(editor);
+    content.appendChild(parts);
+  }
+  const menu=$('tcWorkbenchMenu');
+  if(menu){
+    menu.innerHTML=[
+      {kind:'gear',title:'Équipement'},
+      {kind:'refine',title:'Affiner'},
+      {kind:'parts',title:'Pièces'}
+    ].map(item=>`<button type="button" class="tc-workbench-menu-btn" data-workbench-kind="${item.kind}"><span class="tc-workbench-menu-icon">${tcMenuIcon(item.kind,state.selected)}</span><span class="tc-workbench-menu-label"><strong>${item.title}</strong><span>${tcMenuLabel(item.kind,state.selected)}</span></span></button>`).join('');
+    menu.querySelectorAll('[data-workbench-kind]').forEach(btn=>btn.onclick=()=>tcApplyWorkbenchPanel(btn.dataset.workbenchKind));
+  }
+  // Sur téléphone et tablette, conserver les trois accordéons indépendants.
+  if(window.matchMedia('(min-width:1050px)').matches){
+    const current=['gear','refine','parts'].find(kind=>tcDisclosureOpen[kind])||tcActiveWorkbenchPanel||'gear';
+    tcApplyWorkbenchPanel(current);
+  }else{
+    workbench.removeAttribute('data-left-menu');
+  }
+}
+
 function syncStockToggle(){const checkbox=$('stockCompare');if(checkbox)checkbox.checked=!!state.stockEnabled}
 function stockUIEvents(){syncStockToggle();$('stockCompare').onchange=e=>{state.stockEnabled=e.target.checked;calculate()}}
 function stocksUI(){ $('pieceStocks').innerHTML=Object.entries(materialNames).map(([m,name])=>`<div class="stockcard" style="margin-top:10px"><strong>${name}</strong><div class="six">${qualities.map((q,i)=>`<div class="quality-cell" style="--quality-color:${qualityColors[i]}"><label>${q}</label><input type="number" min="0" step="1" data-material="${m}" data-quality="${i}" value="${state.stocks[m][i]}"></div>`).join('')}</div></div>`).join('');document.querySelectorAll('[data-material]').forEach(el=>el.oninput=()=>{state.stocks[el.dataset.material][+el.dataset.quality]=Math.max(0,Math.floor(+el.value||0));state.stockEnabled=true;syncStockToggle();calculate()});document.querySelectorAll('[data-stock]').forEach(el=>{el.value=state.stocks[el.dataset.stock];el.oninput=()=>{state.stocks[el.dataset.stock]=Math.max(0,Math.floor(+el.value||0));state.stockEnabled=true;syncStockToggle();calculate()}})}
